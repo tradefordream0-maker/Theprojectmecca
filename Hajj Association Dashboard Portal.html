@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hajj Association - Dashboard Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#0D181C] text-white font-sans antialiased min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 selection:bg-[#E5BD42]/30 selection:text-[#E5BD42]">
+
+    <!-- Mobile-First App Container -->
+    <div class="w-full max-w-md mx-auto space-y-4">
+
+        <!-- Top Header Card -->
+        <header class="bg-[#162328] border border-[#26373D] rounded-2xl px-4 py-3.5 flex items-center justify-between shadow-lg">
+            <div class="flex items-center space-x-3.5">
+                <!-- Golden Rounded Square Badge -->
+                <div class="w-11 h-11 rounded-xl bg-[#E5BD42] flex items-center justify-center text-[#141A1C] font-extrabold text-xl shadow-sm shrink-0">
+                    H
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-white leading-tight tracking-tight">
+                        Hajj Association
+                    </h1>
+                    <p class="text-xs text-[#94A6AD] font-medium">
+                        Dashboard Portal
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Status Pill -->
+            <div id="headerStepPill" class="px-3.5 py-1.5 rounded-full bg-[#1C2A2F] border border-[#5B5434] text-[#E5BD42] text-xs font-semibold tracking-wide shrink-0">
+                Step 1 of 2
+            </div>
+        </header>
+
+        <!-- STEP 1: Main Hero Dashboard Card -->
+        <main id="dashboardCard" class="bg-[#162328] border border-[#26373D] rounded-3xl p-4 sm:p-5 shadow-2xl space-y-4 transition-all duration-300">
+
+            <!-- Hero Image Showcase -->
+            <div class="relative h-64 sm:h-72 w-full rounded-2xl overflow-hidden bg-[#0D181C] border border-[#26373D] select-none">
+                <!-- Active Slide Image -->
+                <img
+                    id="heroPhoto"
+                    src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=900&q=80"
+                    alt="Masjid al-Haram Minarets in Mecca"
+                    class="w-full h-full object-cover transition-opacity duration-300"
+                    onerror="this.src='https://placehold.co/900x600/162328/E5BD42?text=Mecca+Al-Haram'"
+                />
+
+                <!-- Subtle Dark Gradient Overlay for Legibility -->
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0D181C]/90 via-[#0D181C]/20 to-[#0D181C]/40 pointer-events-none"></div>
+
+                <!-- Top Control Pills: Prev / Next & Switch Photo -->
+                <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
+                    <div class="flex items-center space-x-2">
+                        <button
+                            id="prevPhotoBtn"
+                            type="button"
+                            class="px-3.5 py-1.5 rounded-full bg-[#162328]/85 hover:bg-[#1E2F36] text-white text-xs font-semibold border border-white/10 backdrop-blur-md transition-colors cursor-pointer"
+                        >
+                            Prev
+                        </button>
+                        <button
+                            id="nextPhotoBtn"
+                            type="button"
+                            class="px-3.5 py-1.5 rounded-full bg-[#162328]/85 hover:bg-[#1E2F36] text-white text-xs font-semibold border border-white/10 backdrop-blur-md transition-colors cursor-pointer"
+                        >
+                            Next
+                        </button>
+                    </div>
+
+                    <button
+                        id="switchPhotoBtn"
+                        type="button"
+                        class="px-3.5 py-1.5 rounded-full bg-[#162328]/85 hover:bg-[#1E2F36] text-[#E5BD42] text-xs font-semibold border border-[#E5BD42]/30 backdrop-blur-md transition-colors cursor-pointer"
+                    >
+                        Switch Photo
+                    </button>
+                </div>
+
+                <!-- Bottom-Left Overlay Title -->
+                <div class="absolute bottom-4 left-4 right-4 z-10">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#E5BD42] mb-0.5">
+                        WELCOME
+                    </p>
+                    <h2 class="text-2xl sm:text-[26px] font-extrabold text-white tracking-tight leading-tight">
+                        Hajj Association
+                    </h2>
+                </div>
+            </div>
+
+            <!-- 3-Thumbnail Selector Strip -->
+            <div class="grid grid-cols-3 gap-2.5">
+                <button
+                    type="button"
+                    data-slide="0"
+                    class="thumb-btn group relative h-16 sm:h-[70px] rounded-xl overflow-hidden border-2 border-[#E5BD42] focus:outline-none transition-all cursor-pointer"
+                    aria-label="View Mecca Minarets"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=400&q=75"
+                        alt="Mecca Minarets"
+                        class="w-full h-full object-cover"
+                        onerror="this.src='https://placehold.co/400x250/162328/E5BD42?text=Mecca'"
+                    />
+                </button>
+
+                <button
+                    type="button"
+                    data-slide="1"
+                    class="thumb-btn group relative h-16 sm:h-[70px] rounded-xl overflow-hidden border-2 border-transparent opacity-75 hover:opacity-100 focus:outline-none transition-all cursor-pointer"
+                    aria-label="View Masjid al-Haram Courtyard"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=400&q=75"
+                        alt="Masjid al-Haram"
+                        class="w-full h-full object-cover"
+                        onerror="this.src='https://placehold.co/400x250/162328/E5BD42?text=Al-Haram'"
+                    />
+                </button>
+
+                <button
+                    type="button"
+                    data-slide="2"
+                    class="thumb-btn group relative h-16 sm:h-[70px] rounded-xl overflow-hidden border-2 border-transparent opacity-75 hover:opacity-100 focus:outline-none transition-all cursor-pointer"
+                    aria-label="View Medina Green Dome"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=400&q=75"
+                        alt="Medina Mosque"
+                        class="w-full h-full object-cover"
+                        onerror="this.src='https://placehold.co/400x250/162328/E5BD42?text=Medina'"
+                    />
+                </button>
+            </div>
+
+            <!-- Centered Welcome Message -->
+            <div class="px-3 pt-2 pb-1 text-center">
+                <p class="text-[15px] sm:text-base text-[#D7E0E4] leading-relaxed font-normal">
+                    Welcome to the Hajj Association dashboard. Click on Start to begin your work.
+                </p>
+            </div>
+
+            <!-- Full-Width Bright Gold Start Button -->
+            <div class="pt-1 pb-1">
+                <button
+                    id="startBtn"
+                    type="button"
+                    class="w-full py-4 px-6 rounded-2xl bg-[#E5BD42] hover:bg-[#ECC754] active:bg-[#D8AF35] text-[#141A1C] font-bold text-base sm:text-lg tracking-wide shadow-[0_0_25px_rgba(229,189,66,0.28)] hover:shadow-[0_0_32px_rgba(229,189,66,0.42)] transition-all duration-200 cursor-pointer"
+                >
+                    Start
+                </button>
+            </div>
+        </main>
+
+        <!-- STEP 2: Screenshot & WhatsApp Verification Card (Shown when Start is clicked) -->
+        <section id="verificationCard" class="hidden bg-[#162328] border border-[#26373D] rounded-3xl p-5 sm:p-6 shadow-2xl space-y-5 transition-all duration-300">
+
+            <!-- Status & Camera Icon Header -->
+            <div class="flex items-start space-x-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-[#E5BD42]/15 border border-[#E5BD42]/40 text-[#E5BD42] flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </div>
+                <div class="space-y-1.5">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#E5BD42]/20 text-[#E5BD42] border border-[#E5BD42]/40">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#E5BD42] mr-1.5 animate-pulse"></span>
+                        Pending Verification
+                    </span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white leading-snug">
+                        Take a screenshot of your dashboard and send on WhatsApp to start your work
+                    </h2>
+                </div>
+            </div>
+
+            <!-- Live Session Details Box -->
+            <div class="bg-[#0D181C] border border-[#26373D] rounded-2xl p-4 space-y-2.5 text-xs sm:text-sm">
+                <div class="flex items-center justify-between">
+                    <span class="text-[#94A6AD]">Portal</span>
+                    <span class="font-semibold text-white">Hajj Association</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-[#94A6AD]">Session ID</span>
+                    <span id="sessionIdDisplay" class="font-mono font-bold text-[#E5BD42]">#HA-7860</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-[#94A6AD]">Date &amp; Time</span>
+                    <span id="liveTimestampDisplay" class="font-mono text-[#D7E0E4]">--</span>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-[#94A6AD]">WhatsApp</span>
+                    <span class="font-mono font-bold text-emerald-400">+91 7003627046</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-2.5">
+                <a
+                    id="whatsappSendBtn"
+                    href="https://wa.me/917003627046"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-bold text-sm sm:text-base flex items-center justify-center shadow-lg transition-all"
+                >
+                    <svg class="w-5 h-5 mr-2 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                    </svg>
+                    Send on WhatsApp (+91 7003627046)
+                </a>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button
+                        id="copyDetailsBtn"
+                        type="button"
+                        class="py-3 px-4 rounded-xl bg-[#0D181C] hover:bg-[#1C2A2F] border border-[#26373D] text-[#D7E0E4] text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                    >
+                        Copy Details
+                    </button>
+                    <button
+                        id="backToDashboardBtn"
+                        type="button"
+                        class="py-3 px-4 rounded-xl bg-[#1C2A2F] hover:bg-[#24363D] border border-[#5B5434] text-[#E5BD42] text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                    >
+                        Back to Dashboard
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Subtle Toast Feedback -->
+    <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#162328] border border-[#E5BD42]/50 text-white text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
+        Copied to clipboard
+    </div>
+
+    <script>
+        (function () {
+            const WHATSAPP_NUMBER = '917003627046';
+
+            const slides = [
+                {
+                    url: 'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=900&q=80',
+                    alt: 'Masjid al-Haram Minarets in Mecca'
+                },
+                {
+                    url: 'https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=900&q=80',
+                    alt: 'Masjid al-Haram Courtyard'
+                },
+                {
+                    url: 'https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=900&q=80',
+                    alt: 'Medina Prophet Mosque Green Dome'
+                }
+            ];
+
+            let currentSlideIndex = 0;
+            const sessionCode = `HA-${Math.floor(1000 + Math.random() * 9000)}`;
+
+            // Elements
+            const headerStepPill = document.getElementById('headerStepPill');
+            const dashboardCard = document.getElementById('dashboardCard');
+            const verificationCard = document.getElementById('verificationCard');
+
+            const heroPhoto = document.getElementById('heroPhoto');
+            const prevPhotoBtn = document.getElementById('prevPhotoBtn');
+            const nextPhotoBtn = document.getElementById('nextPhotoBtn');
+            const switchPhotoBtn = document.getElementById('switchPhotoBtn');
+            const thumbBtns = document.querySelectorAll('.thumb-btn');
+
+            const startBtn = document.getElementById('startBtn');
+            const backToDashboardBtn = document.getElementById('backToDashboardBtn');
+            const copyDetailsBtn = document.getElementById('copyDetailsBtn');
+            const whatsappSendBtn = document.getElementById('whatsappSendBtn');
+
+            const sessionIdDisplay = document.getElementById('sessionIdDisplay');
+            const liveTimestampDisplay = document.getElementById('liveTimestampDisplay');
+            const toastBox = document.getElementById('toastBox');
+
+            // Update photo carousel
+            function setSlide(index) {
+                currentSlideIndex = (index + slides.length) % slides.length;
+                const activeSlide = slides[currentSlideIndex];
+
+                heroPhoto.style.opacity = '0.65';
+                setTimeout(() => {
+                    heroPhoto.src = activeSlide.url;
+                    heroPhoto.alt = activeSlide.alt;
+                    heroPhoto.style.opacity = '1';
+                }, 120);
+
+                thumbBtns.forEach((btn, idx) => {
+                    if (idx === currentSlideIndex) {
+                        btn.classList.remove('border-transparent', 'opacity-75');
+                        btn.classList.add('border-[#E5BD42]', 'opacity-100');
+                    } else {
+                        btn.classList.remove('border-[#E5BD42]', 'opacity-100');
+                        btn.classList.add('border-transparent', 'opacity-75');
+                    }
+                });
+            }
+
+            // Format live timestamp
+            function getFormattedTimestamp() {
+                const now = new Date();
+                const datePart = now.toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric'
+                });
+                const timePart = now.toLocaleTimeString('en-US', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+                return `${datePart}, ${timePart}`;
+            }
+
+            // Build WhatsApp message & link
+            function getShareMessage() {
+                const stamp = liveTimestampDisplay.textContent || getFormattedTimestamp();
+                return `Assalamu Alaikum,\nHajj Association Work Portal\nSession ID: #${sessionCode}\nStatus: Pending Verification\nTime: ${stamp}\n\n(Attaching dashboard screenshot to start work)`;
+            }
+
+            function refreshTimestampAndLinks() {
+                const stamp = getFormattedTimestamp();
+                liveTimestampDisplay.textContent = stamp;
+                const encoded = encodeURIComponent(getShareMessage());
+                whatsappSendBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+            }
+
+            // Show non-intrusive toast
+            let toastTimer;
+            function showToast(text) {
+                toastBox.textContent = text;
+                toastBox.classList.remove('opacity-0');
+                toastBox.classList.add('opacity-100');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastBox.classList.remove('opacity-100');
+                    toastBox.classList.add('opacity-0');
+                }, 2500);
+            }
+
+            // Copy details safely
+            function copySessionDetails() {
+                const temp = document.createElement('textarea');
+                temp.value = getShareMessage();
+                temp.setAttribute('readonly', '');
+                temp.style.position = 'absolute';
+                temp.style.left = '-9999px';
+                document.body.appendChild(temp);
+                temp.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Verification details copied!');
+                } catch (e) {
+                    showToast('Please take a screenshot to send.');
+                } finally {
+                    document.body.removeChild(temp);
+                }
+            }
+
+            // Navigation Handlers
+            prevPhotoBtn.addEventListener('click', () => setSlide(currentSlideIndex - 1));
+            nextPhotoBtn.addEventListener('click', () => setSlide(currentSlideIndex + 1));
+            switchPhotoBtn.addEventListener('click', () => setSlide(currentSlideIndex + 1));
+
+            thumbBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const idx = parseInt(btn.getAttribute('data-slide'), 10);
+                    setSlide(idx);
+                });
+            });
+
+            startBtn.addEventListener('click', () => {
+                refreshTimestampAndLinks();
+                dashboardCard.classList.add('hidden');
+                verificationCard.classList.remove('hidden');
+                headerStepPill.textContent = 'Step 2 of 2';
+            });
+
+            backToDashboardBtn.addEventListener('click', () => {
+                verificationCard.classList.add('hidden');
+                dashboardCard.classList.remove('hidden');
+                headerStepPill.textContent = 'Step 1 of 2';
+            });
+
+            copyDetailsBtn.addEventListener('click', copySessionDetails);
+
+            // Init
+            sessionIdDisplay.textContent = `#${sessionCode}`;
+            refreshTimestampAndLinks();
+            setInterval(refreshTimestampAndLinks, 1000);
+        })();
+    </script>
+</body>
+</html>
